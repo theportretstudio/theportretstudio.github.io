@@ -1,0 +1,436 @@
+/*
+ * Global Stylesheet for THE PORTRET website
+ *
+ * This CSS file defines a cohesive visual identity across all pages of the
+ * media production website. A dark colour palette with vibrant orange
+ * highlights reflects the cinematic and creative focus of the business. The
+ * layout makes heavy use of flexbox and CSS grid to remain responsive on
+ * mobile devices while still looking polished on larger displays.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  /* Colour palette */
+  --bg-color: #0a1931;         /* deepest navy for backgrounds */
+  --primary-color: #ff6b35;    /* warm orange used for accents and calls to action */
+  --secondary-color: #112240;  /* muted navy for cards and panels */
+  --text-color: #f5f5f5;       /* nearly white for high contrast on dark backgrounds */
+  --muted-color: #9fb4c7;      /* soft grey-blue for secondary text */
+  --card-bg: #112240;          /* background for cards */
+  --card-hover: #173a60;       /* slightly lighter shade when hovering over cards */
+  --border-radius: 8px;
+  --transition: 0.3s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Navigation bar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(10, 25, 49, 0.9);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--primary-color);
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.navbar-menu li a {
+  font-weight: 500;
+  transition: color var(--transition);
+  color: var(--text-color);
+}
+
+.navbar-menu li a:hover,
+.navbar-menu li a.active {
+  color: var(--primary-color);
+}
+
+/* Hero section */
+.hero {
+  height: 100vh;
+  background: url('../images/hero-bg.png') no-repeat center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  padding: 2rem;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: var(--muted-color);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Generic section styling */
+section {
+  padding: 5rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--primary-color);
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* Services preview on home page */
+.services-preview {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.service-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  text-align: center;
+  transition: background var(--transition), transform var(--transition);
+  cursor: default;
+}
+
+.service-card:hover {
+  background: var(--card-hover);
+  transform: translateY(-5px);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+/* About page */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .about-content {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-img {
+  flex: 1;
+}
+
+.about-img img {
+  max-width: 100%;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+}
+
+/* Services page detailed */
+.services-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.services-grid .service-item {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.services-grid .service-item:hover {
+  background: var(--card-hover);
+  transform: translateY(-5px);
+}
+
+.service-item h3 {
+  margin: 1rem 0;
+  font-size: 1.4rem;
+}
+
+.service-item p {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+/* Portfolio page */
+.portfolio-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+}
+
+.portfolio-item .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+}
+
+.portfolio-item .overlay span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Blog page */
+.blog-posts {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.blog-post {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.blog-post:hover {
+  background: var(--card-hover);
+  transform: translateY(-4px);
+}
+
+.blog-post h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.blog-post .date {
+  font-size: 0.8rem;
+  color: var(--muted-color);
+  margin-bottom: 1rem;
+}
+
+.blog-post p {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+.blog-post a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.blog-post a:hover {
+  color: #ff8457;
+}
+
+/* Contact page */
+.contact-info {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-info p {
+  margin-bottom: 1rem;
+  color: var(--muted-color);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border-radius: var(--border-radius);
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.contact-form button {
+  align-self: flex-start;
+  background: var(--primary-color);
+  color: #fff;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.contact-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+footer {
+  background: #061623;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted-color);
+}
+
+footer p {
+  margin-bottom: 0.5rem;
+}
+
+footer .social-icons {
+  margin-top: 1rem;
+}
+
+footer .social-icons a {
+  margin: 0 0.5rem;
+  color: var(--muted-color);
+  font-size: 1.2rem;
+  transition: color var(--transition);
+}
+
+footer .social-icons a:hover {
+  color: var(--primary-color);
+}
