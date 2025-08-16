@@ -5,19 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THE PORTRET | One‑stop solution for media production</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="css/fontawesome.min.css">
 </head>
 <body>
   <!-- Navigation bar -->
   <header>
     <nav class="navbar">
-      <div class="navbar-brand">THE PORTRET</div>
+      <div class="navbar-brand">THE PORTret</div>
       <ul class="navbar-menu">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li class="contact-btn"><a href="contact.html">Contact</a></li>
+        <!-- Language selector -->
+        <li class="lang-select">
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ms">BM</option>
+          </select>
+        </li>
       </ul>
     </nav>
   </header>
@@ -25,14 +35,18 @@
   <!-- Hero section -->
   <section class="hero">
     <div class="hero-content">
-      <h1>One‑stop solution for media production</h1>
-      <p>Film, video, marketing &amp; design</p>
-      <a href="services.html" class="btn">Explore Services</a>
+      <h1>Your strategic creative partner for powerful stories</h1>
+      <p>Video production, marketing &amp; design that elevate your brand</p>
+      <!-- Call‑to‑actions: link directly to our work and get a quote -->
+      <div class="hero-buttons">
+        <a href="portfolio.html" class="btn">View Work</a>
+        <a href="contact.html" class="btn btn-secondary">Get a Quote</a>
+      </div>
     </div>
   </section>
 
   <!-- Intro section -->
-  <section id="intro">
+  <section id="intro" class="reveal-section">
     <div class="section-title">Welcome</div>
     <p style="text-align:center; max-width:800px; margin: 0 auto; color: var(--muted-color);">
       We offer comprehensive photography and videography services designed to capture your most meaningful moments with clarity, creativity and care. From cinematic films to branded marketing campaigns, our team is ready to bring your stories to life.
@@ -40,35 +54,233 @@
   </section>
 
   <!-- Services preview -->
-  <section id="services-preview">
+  <section id="services-preview" class="reveal-section">
     <div class="section-title">Our Services</div>
     <div class="services-preview">
       <div class="service-card">
-        <div class="service-icon">🎬</div>
+        <div class="service-icon"><i class="fas fa-video"></i></div>
         <h3>Video Production</h3>
-        <p>Craft compelling stories with cinematic visuals, professional direction and bold ideas.</p>
+        <p>From pre‑production to post‑production, we handle scripting, shooting and editing to bring your vision to life.</p>
       </div>
       <div class="service-card">
-        <div class="service-icon">📢</div>
-        <h3>Marketing &amp; Design</h3>
-        <p>Strategic branding, design and marketing solutions to elevate your business.</p>
+        <div class="service-icon"><i class="fas fa-share-alt"></i></div>
+        <h3>Social Media &amp; Branding</h3>
+        <p>We manage and grow your social presence while crafting strategic marketing and branding campaigns.</p>
       </div>
       <div class="service-card">
-        <div class="service-icon">🏢</div>
-        <h3>Studio &amp; Equipment</h3>
-        <p>Fully equipped studio for photography, videography, podcasting and creative sessions.</p>
+        <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+        <h3>Design</h3>
+        <p>Graphic and web design solutions that elevate your brand across print and digital platforms.</p>
       </div>
       <div class="service-card">
-        <div class="service-icon">💍</div>
-        <h3>Events &amp; Wedding</h3>
-        <p>Professional coverage for weddings, corporate events and special occasions.</p>
+        <div class="service-icon"><i class="fas fa-user-friends"></i></div>
+        <h3>Influencer &amp; Talent Management</h3>
+        <p>Connect your brand with influencers and KOLs through our talent management and collaboration services.</p>
+      </div>
+
+      <!-- Additional services -->
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+        <h3>Event Management</h3>
+        <p>From parties to corporate gatherings, we plan and execute events that captivate and deliver memorable experiences.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-camera-retro"></i></div>
+        <h3>Event Media Coverage &amp; Documentation</h3>
+        <p>Professional photo, highlight video and live multi‑camera coverage to document every moment of your event.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Process section -->
+  <section id="process" class="reveal-section">
+    <div class="section-title">Our Process</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-icon"><i class="fas fa-search"></i></div>
+        <h3>Discover</h3>
+        <p>We uncover your brand’s essence and goals through research and strategy sessions.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon"><i class="fas fa-video"></i></div>
+        <h3>Create</h3>
+        <p>Our team crafts compelling visuals and stories using state‑of‑the‑art production tools.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Amplify</h3>
+        <p>We launch and promote your content through targeted marketing for maximum impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects section -->
+  <section id="featured-projects" class="reveal-section">
+    <div class="section-title">Featured Projects</div>
+    <div class="featured-grid">
+      <div class="project-item">
+        <!-- Updated first portfolio image to real photo (film set) -->
+        <img src="images/portfolio1.jpg" alt="Corporate Commercial" />
+        <div class="overlay"><span>Corporate Commercial<br><small>Brand Video</small></span></div>
+      </div>
+      <div class="project-item">
+        <img src="images/portfolio2.png" alt="Brand Campaign" />
+        <div class="overlay"><span>Brand Campaign<br><small>Marketing</small></span></div>
+      </div>
+      <div class="project-item">
+        <img src="images/portfolio3.png" alt="Event Highlights" />
+        <div class="overlay"><span>Event Highlights<br><small>Event Coverage</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients section -->
+  <section id="clients" class="reveal-section">
+    <div class="section-title">Trusted by Leading Brands</div>
+    <div class="client-logos">
+      <i class="fab fa-apple"></i>
+      <i class="fab fa-google"></i>
+      <i class="fab fa-amazon"></i>
+      <i class="fab fa-microsoft"></i>
+    </div>
+  </section>
+
+  <!-- Statistics section -->
+  <section id="stats" class="reveal-section">
+    <div class="section-title">Our Impact</div>
+    <div class="stats-container">
+      <div class="stat">
+        <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+        <!-- Animated number; start at 0 and animate to 300, display '+' at end -->
+        <h3 data-target="300" data-plus="true">0</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <h3 data-target="38">0</h3>
+        <p>Clients Managed</p>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><i class="fas fa-award"></i></div>
+        <h3 data-target="10">0</h3>
+        <p>Awards Won</p>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+        <h3 data-target="15">0</h3>
+        <p>Years of Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials section -->
+  <section id="testimonials" class="reveal-section">
+    <div class="section-title">Testimonials</div>
+    <div class="testimonials-container">
+      <div class="testimonial-card">
+        <p>"THE PORTret captured our brand’s story better than we imagined. Their creativity and professionalism are unmatched."</p>
+        <h4>Sarah Lim</h4>
+        <span>Marketing Manager, Bloom &amp; Co.</span>
+      </div>
+      <div class="testimonial-card">
+        <p>"From concept to final cut, the team delivered stunning visuals that drove real results for our campaign."</p>
+        <h4>Jason Tan</h4>
+        <span>Creative Director, UrbanTech</span>
+      </div>
+      <div class="testimonial-card">
+        <p>"Their event coverage was seamless. Our conference was streamed live with multiple angles and the highlight reel wowed our attendees."</p>
+        <h4>Aisha Rahman</h4>
+        <span>Event Coordinator, Summit Asia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ section -->
+  <section id="faq" class="reveal-section">
+    <div class="section-title">Frequently Asked Questions</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>What services do you offer?</h4>
+        <p>We provide end‑to‑end media production, from video and photography to social media strategy, design and event management. Custom packages are available to suit your needs.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do you handle influencer campaigns?</h4>
+        <p>Our talent management team matches your brand with the right influencers or KOLs. We manage collaborations, produce compelling content and track performance to ensure real engagement and ROI.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can you work with brands outside Malaysia?</h4>
+        <p>Absolutely! We collaborate with clients globally. Our workflow is designed for remote production and we tailor strategies based on your location, industry and audience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team section -->
+  <section id="team" class="reveal-section">
+    <div class="section-title">Meet Our Team</div>
+    <div class="team-container">
+      <!-- Updated team members -->
+      <div class="team-member">
+        <i class="fas fa-user-tie"></i>
+        <h4>Sazriman Parman</h4>
+        <span>Founder &amp; PR</span>
+      </div>
+      <div class="team-member">
+        <i class="fas fa-bullhorn"></i>
+        <h4>Raziqin Ayob</h4>
+        <span>Marketing Specialist</span>
+      </div>
+      <div class="team-member">
+        <i class="fas fa-video"></i>
+        <h4>Shafik Mahizam</h4>
+        <span>Head of Production</span>
+      </div>
+      <div class="team-member">
+        <i class="fas fa-lightbulb"></i>
+        <h4>Aidil Uzair</h4>
+        <span>Creative Director</span>
+      </div>
+      <div class="team-member">
+        <i class="fas fa-code"></i>
+        <h4>Amirul Haiqal</h4>
+        <span>Website Developer</span>
+      </div>
+      <div class="team-member">
+        <i class="fas fa-calendar-check"></i>
+        <h4>Sarah Amira</h4>
+        <span>Head of Event Management Team</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog preview section -->
+  <section id="blog-preview" class="reveal-section">
+    <div class="section-title">Latest Insights</div>
+    <div class="blog-preview-container">
+      <div class="blog-card">
+        <!-- Use our real film set photo for the first blog preview -->
+        <img src="images/portfolio1.jpg" alt="Blog 1 thumbnail" />
+        <h3>How video storytelling drives marketing success</h3>
+        <p>Discover how compelling narratives can transform your brand’s message and engage your audience.</p>
+        <a href="behind-the-scenes.html">Read more →</a>
+      </div>
+      <div class="blog-card">
+        <img src="images/portfolio2.png" alt="Blog 2 thumbnail" />
+        <h3>Design tips to elevate your brand identity</h3>
+        <p>Learn practical design strategies that help your business stand out in a crowded market.</p>
+        <a href="marketing-campaign-planning.html">Read more →</a>
+      </div>
+      <div class="blog-card">
+        <img src="images/portfolio3.png" alt="Blog 3 thumbnail" />
+        <h3>Marketing trends that matter in 2025</h3>
+        <p>Stay ahead of the curve with the latest marketing trends and tactics shaping the industry.</p>
+        <a href="studio-rental-tips.html">Read more →</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 THE PORTRET</p>
+    <p>© 2025 THE PORTret</p>
     <p>Malaysia • +604-9704738 • theportretstudio@gmail.com</p>
     <div class="social-icons">
       <a href="https://www.facebook.com" target="_blank" rel="noopener">🔗</a>
@@ -77,5 +289,10 @@
       <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️</a>
     </div>
   </footer>
+
+  <!-- Animated counters script -->
+  <script src="js/counter.js"></script>
+  <!-- Language switching script -->
+  <script src="js/lang.js"></script>
 </body>
 </html>

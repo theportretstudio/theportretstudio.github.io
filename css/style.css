@@ -12,15 +12,31 @@
 
 :root {
   /* Colour palette */
-  --bg-color: #0a1931;         /* deepest navy for backgrounds */
-  --primary-color: #ff6b35;    /* warm orange used for accents and calls to action */
-  --secondary-color: #112240;  /* muted navy for cards and panels */
-  --text-color: #f5f5f5;       /* nearly white for high contrast on dark backgrounds */
-  --muted-color: #9fb4c7;      /* soft grey-blue for secondary text */
-  --card-bg: #112240;          /* background for cards */
-  --card-hover: #173a60;       /* slightly lighter shade when hovering over cards */
+  /* Updated colour palette: dark background with neon highlights */
+  /* Colour palette refreshed to dark greys and neon orange accents */
+  /* Bright, creative colour palette */
+  /* Light, creative palette: the entire site sits on a very light backdrop,
+   * while vibrant coral and teal serve as our primary accents. The bright
+   * colours energise the design and communicate creativity. */
+  /* Apple‑inspired minimal palette: off‑white backgrounds with a bold yet
+   * professional blue accent. Dark text provides excellent contrast, while
+   * muted greys give depth to secondary elements. */
+  /* Dark theme palette: deep backgrounds with vibrant orange accents */
+  --bg-color: #0c0c0f;         /* rich dark background for the entire site */
+  --primary-color: #ff6c2d;    /* vibrant orange accent for buttons and highlights */
+  --secondary-color: #1a1a1f;  /* darker panels and card backgrounds */
+  --text-color: #f5f5f5;       /* light text for high contrast */
+  --muted-color: #9b9ba0;      /* muted grey for secondary text */
+  --card-bg: #1a1a1f;          /* dark panels for cards */
+  --card-hover: #222229;       /* slightly lighter on hover */
   --border-radius: 8px;
   --transition: 0.3s ease-in-out;
+
+  /* Additional accent colours */
+  --dark-blue: #1e1e1e;        /* unused placeholder */
+  --accent-yellow: #ff6c2d;    /* orange accent used for section underlines */
+  --light-bg: #141418;         /* slightly lighter dark for section backgrounds */
+  --dark-text: #0c0c0f;        /* dark text for use on light surfaces if needed */
 }
 
 * {
@@ -47,8 +63,9 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  background-color: rgba(10, 25, 49, 0.9);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  /* Dark header to complement the dark theme */
+  background-color: var(--bg-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   z-index: 1000;
 }
 
@@ -65,7 +82,8 @@ header {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 1px;
-  color: var(--primary-color);
+  /* Brand text uses light colour to stand out against the dark header */
+  color: var(--text-color);
 }
 
 .navbar-menu {
@@ -77,6 +95,7 @@ header {
 .navbar-menu li a {
   font-weight: 500;
   transition: color var(--transition);
+  /* Use light text on dark header */
   color: var(--text-color);
 }
 
@@ -85,15 +104,59 @@ header {
   color: var(--primary-color);
 }
 
+/* Style the last menu item as a call-to-action button */
+.navbar-menu li.contact-btn a {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar-menu li.contact-btn a:hover {
+  /* Slightly darken the primary colour on hover for better feedback */
+  background-color: #cc551f;
+  color: #ffffff;
+}
+
+/* Hero section */
 /* Hero section */
 .hero {
   height: 100vh;
-  background: url('../images/hero-bg.png') no-repeat center/cover;
+  /* The hero uses a separate pseudo-element for the background image so we can animate
+     it independently (zoom effect). Keep the container relative for positioning. */
   position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+/* Pseudo-element after the hero to host the animated background image */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../images/hero-abstract-neon.png') no-repeat center center/cover;
+  /* Apply a visible zoom effect to the background image. The shorter duration
+     and greater scale make the movement noticeable to visitors. */
+  animation: heroZoom 15s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+/* Keyframes for zooming the hero background in and out */
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2);
+  }
 }
 
 .hero::before {
@@ -103,7 +166,10 @@ header {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  /* Soft off‑white overlay to ensure readability on the neutral abstract image */
+  /* Slightly stronger overlay to maintain text readability over the animated gradient */
+  /* Dark overlay to maintain text contrast against the neon background */
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .hero-content {
@@ -117,12 +183,41 @@ header {
   font-size: 3rem;
   line-height: 1.2;
   margin-bottom: 1rem;
+  /* Use dark text for the headline to align with a minimal aesthetic */
+  color: var(--text-color);
 }
 
 .hero p {
   font-size: 1.2rem;
   margin-bottom: 2rem;
+  /* Use muted colour for subtitle for contrast against vibrant hero */
   color: var(--muted-color);
+}
+
+/* Hero subtitle emphasising achievements */
+.hero-subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  color: var(--accent-yellow);
+}
+
+/* Buttons container in hero */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Secondary button style */
+.btn.btn-secondary {
+  background-color: var(--accent-yellow);
+  color: var(--dark-text);
+}
+
+.btn.btn-secondary:hover {
+  background-color: #e6c537;
+  color: var(--dark-text);
 }
 
 .btn {
@@ -141,10 +236,23 @@ header {
 }
 
 /* Generic section styling */
+
 section {
   padding: 5rem 1rem;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Light background for intro and services preview to improve readability */
+#intro {
+  background-color: var(--light-bg);
+  color: var(--text-color);
+}
+
+#services-preview {
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  padding-bottom: 5rem;
 }
 
 .section-title {
@@ -172,27 +280,30 @@ section {
 }
 
 .service-card {
-  background: var(--card-bg);
+  background: var(--light-bg);
   border-radius: var(--border-radius);
   padding: 2rem;
   text-align: center;
-  transition: background var(--transition), transform var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
   cursor: default;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .service-card:hover {
-  background: var(--card-hover);
   transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .service-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
+  color: var(--primary-color);
 }
 
 .service-card h3 {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
+  color: var(--text-color);
 }
 
 .service-card p {
@@ -226,6 +337,114 @@ section {
   max-width: 100%;
   border-radius: var(--border-radius);
   object-fit: cover;
+}
+
+/* Redesigned about page layout */
+.about-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+.about-text-col,
+.about-image-col {
+  flex: 1;
+}
+
+.about-text-col h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--accent-yellow);
+}
+
+.about-text-col p {
+  margin-bottom: 1rem;
+  color: var(--muted-color);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.brands-list {
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brands-list li {
+  margin-bottom: 0.8rem;
+  list-style: disc;
+  color: var(--muted-color);
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.about-image-col img {
+  width: 100%;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+}
+
+/* Sustainability & SDG section */
+#sustainability {
+  background: var(--secondary-color);
+  color: var(--text-color);
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+#sustainability .section-title {
+  color: var(--accent-yellow);
+}
+
+#sustainability .section-title::after {
+  background: var(--primary-color);
+}
+
+.sdg-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 2rem;
+}
+
+.sdg-item {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.sdg-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.sdg-icon {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.sdg-item h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-yellow);
+  font-weight: 600;
+}
+
+.sdg-item p {
+  font-size: 0.9rem;
+  color: var(--muted-color);
 }
 
 /* Services page detailed */
@@ -306,27 +525,39 @@ section {
 }
 
 /* Blog page */
+/* Blog posts list styling */
 .blog-posts {
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  max-width: 900px;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .blog-posts {
+    grid-template-columns: 1fr;
+  }
 }
 
 .blog-post {
-  background: var(--card-bg);
+  background: var(--secondary-color);
   border-radius: var(--border-radius);
   padding: 2rem;
   transition: background var(--transition), transform var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .blog-post:hover {
   background: var(--card-hover);
   transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
 .blog-post h3 {
   margin-bottom: 0.5rem;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  color: var(--accent-yellow);
 }
 
 .blog-post .date {
@@ -337,7 +568,8 @@ section {
 
 .blog-post p {
   color: var(--muted-color);
-  font-size: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .blog-post a {
@@ -349,7 +581,7 @@ section {
 }
 
 .blog-post a:hover {
-  color: #ff8457;
+  color: var(--accent-yellow);
 }
 
 /* Contact page */
@@ -410,10 +642,179 @@ section {
 
 /* Footer */
 footer {
-  background: #061623;
+  /* Dark footer reminiscent of Apple's clean footer */
+  background: #1d1d1f;
   padding: 2rem 1rem;
   text-align: center;
   color: var(--muted-color);
+}
+
+/* Blog preview section */
+#blog-preview {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+#blog-preview .section-title {
+  color: var(--accent-yellow);
+}
+
+#blog-preview .section-title::after {
+  background: var(--primary-color);
+}
+
+.blog-preview-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.blog-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.blog-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.blog-card h3 {
+  font-size: 1.2rem;
+  margin: 1rem;
+  color: var(--accent-yellow);
+}
+
+.blog-card p {
+  font-size: 0.9rem;
+  margin: 0 1rem 1rem;
+  color: var(--muted-color);
+}
+
+.blog-card a {
+  display: inline-block;
+  margin: 0 1rem 1rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.blog-card a:hover {
+  color: var(--accent-yellow);
+}
+
+/* Testimonials section */
+.testimonials-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 2rem;
+}
+
+.testimonial-card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--muted-color);
+  margin-bottom: 1rem;
+}
+
+.testimonial-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+  color: var(--text-color);
+}
+
+.testimonial-card span {
+  color: var(--primary-color);
+  font-size: 0.85rem;
+}
+
+/* FAQ section */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 2rem;
+}
+
+.faq-item {
+  margin-bottom: 2rem;
+}
+
+.faq-item h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.faq-item p {
+  color: var(--muted-color);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Team section */
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.team-member {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  flex: 1 1 220px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.team-member i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+.team-member h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+  color: var(--text-color);
+}
+
+.team-member span {
+  color: var(--muted-color);
+  font-size: 0.9rem;
 }
 
 footer p {
@@ -433,4 +834,205 @@ footer .social-icons a {
 
 footer .social-icons a:hover {
   color: var(--primary-color);
+}
+
+/* Statistics section */
+/* Light and modern styling for the statistics section */
+
+#stats {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.stat {
+  background: var(--card-bg);
+  padding: 2rem 1rem;
+  border-radius: var(--border-radius);
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--text-color);
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.stat h3 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.stat p {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Customise the appearance of the statistics section heading */
+#stats .section-title {
+  color: var(--accent-yellow);
+}
+
+#stats .section-title::after {
+  background: var(--primary-color);
+}
+
+/* Process section styles */
+#process {
+  background: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.process-steps {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 2rem;
+}
+
+.process-step {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.process-step .step-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.process-step h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.process-step p {
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+/* Featured projects styles */
+#featured-projects {
+  background: var(--bg-color);
+}
+
+.featured-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 2rem;
+}
+
+.project-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+.project-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.project-item:hover img {
+  transform: scale(1.05);
+}
+
+.project-item .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+  text-align: center;
+  padding: 1rem;
+}
+
+.project-item:hover .overlay {
+  opacity: 1;
+}
+
+.project-item .overlay span {
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.project-item .overlay small {
+  font-size: 0.8rem;
+  color: var(--muted-color);
+}
+
+/* Clients section styles */
+#clients {
+  background: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.client-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.client-logos i {
+  font-size: 3rem;
+  color: var(--muted-color);
+  transition: color var(--transition), transform var(--transition);
+}
+
+.client-logos i:hover {
+  color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+/* Scroll reveal utility class */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pulse effect for animated counters */
+.stat h3.pulse {
+  animation: pulse 0.6s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }

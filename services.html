@@ -5,19 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | THE PORTRET</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fontawesome.min.css">
 </head>
 <body>
   <!-- Navigation bar -->
   <header>
     <nav class="navbar">
-      <div class="navbar-brand">THE PORTRET</div>
+      <div class="navbar-brand">THE PORTret</div>
       <ul class="navbar-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html" class="active">Services</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li class="contact-btn"><a href="contact.html">Contact</a></li>
+        <!-- Language selector -->
+        <li class="lang-select">
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ms">BM</option>
+          </select>
+        </li>
       </ul>
     </nav>
   </header>
@@ -29,31 +38,43 @@
     </p>
     <div class="services-grid">
       <div class="service-item">
-        <div class="service-icon">🎬</div>
-        <h3>Video Production &amp; Editing</h3>
-        <p>Scriptwriting, storyboarding, directing, shooting and post‑production. We create cinematic visuals that connect with audiences and convey your message powerfully.</p>
+        <div class="service-icon"><i class="fas fa-video"></i></div>
+        <h3>Video Production</h3>
+        <p>We handle everything from concept and scripting through filming and post‑production, delivering cinematic stories that resonate with your audience.</p>
       </div>
       <div class="service-item">
-        <div class="service-icon">🎨</div>
-        <h3>Marketing &amp; Design</h3>
-        <p>Branding, graphic design and marketing strategy across print and digital platforms. We build visual identities and campaigns that elevate your business.</p>
+        <div class="service-icon"><i class="fas fa-share-alt"></i></div>
+        <h3>Social Media &amp; Branding</h3>
+        <p>Grow your online presence with expert social media management, campaign strategy and brand development that aligns with your goals.</p>
       </div>
       <div class="service-item">
-        <div class="service-icon">🏢</div>
-        <h3>Studio &amp; Equipment Rental</h3>
-        <p>A fully equipped space for photography, videography, podcast recording and content creation. Rent our studio, lighting and audio gear for your next project.</p>
+        <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+        <h3>Design</h3>
+        <p>Comprehensive design services—from graphics to website design—help your business stand out across every touchpoint.</p>
       </div>
       <div class="service-item">
-        <div class="service-icon">🎉</div>
-        <h3>Events &amp; Wedding Coverage</h3>
-        <p>Multi‑camera coverage, live streaming, highlight reels and full event documentation. Perfect for corporate functions, product launches, conferences and wedding celebrations.</p>
+        <div class="service-icon"><i class="fas fa-user-friends"></i></div>
+        <h3>Influencer &amp; Talent Management</h3>
+        <p>Connect with influencers and key opinion leaders. We manage talent partnerships to amplify your brand and expand your reach.</p>
+      </div>
+
+      <!-- Newly added services -->
+      <div class="service-item">
+        <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+        <h3>Event Management</h3>
+        <p>From intimate gatherings to corporate functions, we plan and execute events that impress and inspire.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon"><i class="fas fa-camera-retro"></i></div>
+        <h3>Event Media Coverage &amp; Documentation</h3>
+        <p>Comprehensive photo and video coverage, including live multi‑camera production, ensures every moment of your event is documented.</p>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 THE PORTRET</p>
+    <p>© 2025 THE PORTret</p>
     <p>Malaysia • +604-9704738 • theportretstudio@gmail.com</p>
     <div class="social-icons">
       <a href="https://www.facebook.com" target="_blank" rel="noopener">🔗</a>
@@ -62,5 +83,7 @@
       <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️</a>
     </div>
   </footer>
+  <!-- Language switching script -->
+  <script src="js/lang.js"></script>
 </body>
 </html>

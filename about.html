@@ -5,55 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | THE PORTRET</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="css/fontawesome.min.css">
 </head>
 <body>
   <!-- Navigation bar -->
   <header>
     <nav class="navbar">
-      <div class="navbar-brand">THE PORTRET</div>
+      <div class="navbar-brand">THE PORTret</div>
       <ul class="navbar-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li class="contact-btn"><a href="contact.html">Contact</a></li>
+        <!-- Language selector -->
+        <li class="lang-select">
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ms">BM</option>
+          </select>
+        </li>
       </ul>
     </nav>
   </header>
 
-  <section style="padding-top: 7rem;">
+  <section id="about" class="reveal-section" style="padding-top: 7rem;">
     <div class="section-title">About Us</div>
-    <div class="about-content">
-      <div class="about-text">
+    <div class="about-container">
+      <!-- Text column -->
+      <div class="about-text-col">
+        <h3>Our Story</h3>
         <p>
-          We are <strong>THE PORTRET</strong>, a full‑service media production house based in Malaysia. Our mission is to capture your most meaningful moments with clarity, creativity and care. Whether it's a brand story, short film, documentary or marketing campaign, we bring bold ideas to life through cinematic visuals and purposeful narratives.
+          Founded in Malaysia, <strong>THE PORTRET</strong> is a full‑service media production house built on a passion for powerful storytelling. We began as a small crew of filmmakers and grew into a multi‑disciplinary team of creatives, strategists and technologists. Whether it's a brand story, short film, documentary or integrated marketing campaign, we bring bold ideas to life through cinematic visuals and purposeful narratives.
         </p>
-        <p>
-          Our diversified brands include:
-        </p>
-        <ul style="list-style-type: disc; margin-left: 1.5rem;">
-          <li><strong>HexenHouse Film</strong> – dedicated to filmmaking and professional video production, creating films that move people.</li>
-          <li><strong>THE PORTRET Studio</strong> – a one‑stop space offering studio photography, videography, podcast recording and studio rental.</li>
-          <li><strong>THE PORTRET Event</strong> – specialized in high‑quality photo and video services for corporate functions and special occasions.</li>
-          <li><strong>THE PORTRET Wedding</strong> – providing complete wedding photography and videography solutions for your special day.</li>
+        <h3>Our Brands</h3>
+        <ul class="brands-list">
+          <li><strong>HexenHouse Film</strong> — dedicated to filmmaking and professional video production, creating films that move people.</li>
+          <li><strong>THE PORTRET Studio</strong> — a one‑stop space offering studio photography, videography, podcast recording and studio rental.</li>
+          <li><strong>THE PORTRET Event</strong> — specialised in high‑quality photo and video services for corporate functions and special occasions.</li>
         </ul>
+        <h3>Our Mission &amp; Vision</h3>
         <p>
-          From concept development to final delivery, our integrated team of filmmakers, designers and marketing experts ensures every project is crafted with precision and passion. We believe that great stories deserve great storytellers.
+          Our mission is to capture your most meaningful moments with clarity, creativity and care. We strive to elevate brands and stories through thoughtful design, strategic marketing and innovative production. Our vision is to be Southeast Asia’s leading creative partner—one that empowers voices, inspires audiences and fosters positive change.
         </p>
         <p style="margin-top:1.5rem;">
           <a href="services.html" class="btn">Discover our services</a>
         </p>
       </div>
-      <div class="about-img">
-        <img src="images/creative-bg.png" alt="Creative abstract art">
+      <!-- Image column -->
+      <div class="about-image-col">
+        <img src="images/about-img.jpg" alt="Studio and cameras">
       </div>
     </div>
   </section>
 
+  <!-- Sustainability preview -->
+  <section id="sustainability-preview" class="reveal-section">
+    <div class="section-title">Sustainability &amp; SDG Goals</div>
+    <p style="text-align:center; max-width:800px; margin: 0 auto; color: var(--muted-color);">
+      Our commitment to responsible production extends beyond storytelling. Learn how we align our work with the United Nations’ Sustainable Development Goals.
+    </p>
+    <p style="text-align:center; margin-top:1.5rem;">
+      <a href="sustainability.html" class="btn">Explore our sustainability efforts</a>
+    </p>
+  </section>
+
   <!-- Footer -->
   <footer>
-    <p>© 2025 THE PORTRET</p>
+    <p>© 2025 THE PORTret</p>
     <p>Malaysia • +604-9704738 • theportretstudio@gmail.com</p>
     <div class="social-icons">
       <a href="https://www.facebook.com" target="_blank" rel="noopener">🔗</a>
@@ -62,5 +84,10 @@
       <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️</a>
     </div>
   </footer>
+
+  <!-- Load counter and scroll reveal script so sections animate into view -->
+  <script src="js/counter.js"></script>
+  <!-- Language switching script -->
+  <script src="js/lang.js"></script>
 </body>
 </html>

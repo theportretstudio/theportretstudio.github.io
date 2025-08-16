@@ -10,14 +10,22 @@
   <!-- Navigation bar -->
   <header>
     <nav class="navbar">
-      <div class="navbar-brand">THE PORTRET</div>
+      <div class="navbar-brand">THE PORTret</div>
       <ul class="navbar-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li class="contact-btn"><a href="contact.html">Contact</a></li>
+        <!-- Language selector -->
+        <li class="lang-select">
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ms">BM</option>
+          </select>
+        </li>
       </ul>
     </nav>
   </header>
@@ -29,7 +37,8 @@
     </p>
     <div class="portfolio-grid">
       <div class="portfolio-item">
-        <img src="images/portfolio1.png" alt="Project 1">
+        <!-- Updated to use a real project photo -->
+        <img src="images/portfolio1.jpg" alt="Project 1">
         <div class="overlay"><span>Project Title 1</span></div>
       </div>
       <div class="portfolio-item">
@@ -44,20 +53,21 @@
         <img src="images/portfolio4.png" alt="Project 4">
         <div class="overlay"><span>Project Title 4</span></div>
       </div>
-      <div class="portfolio-item">
-        <img src="images/portfolio5.png" alt="Project 5">
-        <div class="overlay"><span>Project Title 5</span></div>
-      </div>
-      <div class="portfolio-item">
-        <img src="images/portfolio6.png" alt="Project 6">
-        <div class="overlay"><span>Project Title 6</span></div>
-      </div>
+      <!-- External links to portfolio pages -->
+      <a class="portfolio-item" href="https://www.thepotret.com/hexenhouse-film/" target="_blank" rel="noopener">
+        <img src="images/portfolio5.png" alt="HexenHouse Film Portfolio">
+        <div class="overlay"><span>Film Portfolio</span></div>
+      </a>
+      <a class="portfolio-item" href="https://www.thepotret.com/portfolio/" target="_blank" rel="noopener">
+        <img src="images/portfolio6.png" alt="Event Photo &amp; Video Portfolio">
+        <div class="overlay"><span>Event Media Portfolio</span></div>
+      </a>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 THE PORTRET</p>
+    <p>© 2025 THE PORTret</p>
     <p>Malaysia • +604-9704738 • theportretstudio@gmail.com</p>
     <div class="social-icons">
       <a href="https://www.facebook.com" target="_blank" rel="noopener">🔗</a>
@@ -66,5 +76,7 @@
       <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️</a>
     </div>
   </footer>
+  <!-- Language switching script -->
+  <script src="js/lang.js"></script>
 </body>
 </html>

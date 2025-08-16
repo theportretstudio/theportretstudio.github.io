@@ -10,14 +10,22 @@
   <!-- Navigation bar -->
   <header>
     <nav class="navbar">
-      <div class="navbar-brand">THE PORTRET</div>
+      <div class="navbar-brand">THE PORTret</div>
       <ul class="navbar-menu">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
         <li><a href="blog.html" class="active">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li class="contact-btn"><a href="contact.html">Contact</a></li>
+        <!-- Language selector -->
+        <li class="lang-select">
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ms">BM</option>
+          </select>
+        </li>
       </ul>
     </nav>
   </header>
@@ -32,26 +40,26 @@
         <h3>Behind the scenes of our latest short film</h3>
         <div class="date">15 August 2025</div>
         <p>Go behind the camera and discover how we planned, shot and edited our recent award‑winning short film. From story development to colour grading, learn about the creative choices that brought the narrative to life.</p>
-        <a href="#">Read more</a>
+        <a href="behind-the-scenes.html">Read more</a>
       </article>
       <article class="blog-post">
         <h3>How to plan an effective marketing campaign</h3>
         <div class="date">1 July 2025</div>
         <p>Marketing is about more than just selling products – it's about telling a story. We share our process for developing a holistic marketing strategy, from market research and brand identity to multi‑platform execution.</p>
-        <a href="#">Read more</a>
+        <a href="marketing-campaign-planning.html">Read more</a>
       </article>
       <article class="blog-post">
         <h3>Studio rental tips for content creators</h3>
         <div class="date">10 June 2025</div>
         <p>Choosing the right studio can make or break your project. Discover our top tips for selecting a space that meets your needs, from acoustics and lighting to equipment and crew support.</p>
-        <a href="#">Read more</a>
+        <a href="studio-rental-tips.html">Read more</a>
       </article>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 THE PORTRET</p>
+    <p>© 2025 THE PORTret</p>
     <p>Malaysia • +604-9704738 • theportretstudio@gmail.com</p>
     <div class="social-icons">
       <a href="https://www.facebook.com" target="_blank" rel="noopener">🔗</a>
@@ -60,5 +68,7 @@
       <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️</a>
     </div>
   </footer>
+  <!-- Language switching script -->
+  <script src="js/lang.js"></script>
 </body>
 </html>
